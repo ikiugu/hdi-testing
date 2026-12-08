@@ -23,6 +23,10 @@ function render(items, allItems) {
     tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No items match this filter.</td></tr>';
     return;
   }
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No items match this filter.</td></tr>';
+    return;
+  }
   tbody.replaceChildren(...items.map((item) => {
     const status = statusFor(item);
     const row = document.createElement('tr');
