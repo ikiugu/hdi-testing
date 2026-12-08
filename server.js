@@ -39,7 +39,8 @@ const server = http.createServer((req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, '127.0.0.1', () => console.log(`Inventory demo available at http://127.0.0.1:${PORT}`));
+  const HOST = process.env.RAILWAY_ENVIRONMENT ? '0.0.0.0' : '127.0.0.1';
+  server.listen(PORT, HOST, () => console.log(`Inventory demo available on ${HOST}:${PORT}`));
 }
 
 module.exports = { server };
