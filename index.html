@@ -29,7 +29,7 @@
         </div>
         <section class="inventory-panel" aria-labelledby="list-heading">
           <div class="panel-heading"><div><h2 id="list-heading">All inventory</h2><p class="panel-subtitle">Track quantities and reorder points across your workspace.</p></div><span class="item-count" id="item-count">Loading…</span></div>
-          <div class="toolbar"><label class="filter-control"><input type="checkbox" id="low-stock-filter"><span class="custom-check" aria-hidden="true"></span><span>Low stock only</span></label><span class="table-note">Showing <strong id="showing-count">—</strong> items</span></div>
+          <div class="toolbar"><label for="inventory-search">Search inventory by name or SKU</label><input type="search" id="inventory-search" placeholder="Name or SKU" autocomplete="off"><label class="filter-control"><input type="checkbox" id="low-stock-filter"><span class="custom-check" aria-hidden="true"></span><span>Low stock only</span></label><span class="table-note">Showing <strong id="showing-count">—</strong> items</span></div>
           <div class="table-wrap"><table><thead><tr><th scope="col">ITEM</th><th scope="col">SKU</th><th scope="col">CATEGORY</th><th scope="col">IN STOCK</th><th scope="col">REORDER AT</th><th scope="col">LOCATION</th><th scope="col">STATUS</th></tr></thead><tbody id="inventory-body"><tr><td colspan="7" class="empty-state">Loading inventory…</td></tr></tbody></table></div>
           <div class="panel-footer"><span>Showing <strong id="footer-count">—</strong> of <strong id="footer-total">—</strong> products</span><span class="api-label"><span class="live-dot"></span>Demo inventory API</span></div>
         </section>

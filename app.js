@@ -1,4 +1,5 @@
 const filter = document.querySelector('#low-stock-filter');
+const search = document.querySelector('#inventory-search');
 const tbody = document.querySelector('#inventory-body');
 const fmt = new Intl.NumberFormat('en-US');
 
@@ -9,6 +10,8 @@ function statusFor(item) {
 }
 
 function render(items, allItems) {
+  const query = search.value.trim().toLocaleLowerCase();
+  items = items.filter((item) => !query || item.name.toLocaleLowerCase().includes(query) || item.id.toLocaleLowerCase().includes(query));
   const lowStock = allItems.filter((item) => item.quantity <= item.reorderLevel).length;
   const outOfStock = allItems.filter((item) => item.quantity === 0).length;
   document.querySelector('#total-items').textContent = fmt.format(allItems.length);
@@ -64,4 +67,5 @@ async function loadInventory() {
 }
 
 filter.addEventListener('change', loadInventory);
+search.addEventListener('input', loadInventory);
 loadInventory();
