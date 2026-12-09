@@ -20,11 +20,11 @@ function render(items, allItems) {
   document.querySelector('#footer-count').textContent = fmt.format(items.length);
   document.querySelector('#footer-total').textContent = fmt.format(allItems.length);
   if (!items.length) {
-    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No items match this filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No items match this filter.</td></tr>';
     return;
   }
   if (!items.length) {
-    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No items match this filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No items match this filter.</td></tr>';
     return;
   }
   tbody.replaceChildren(...items.map((item) => {
@@ -46,12 +46,36 @@ function render(items, allItems) {
     badge.textContent = status.label;
     badgeCell.append(badge);
     row.append(badgeCell);
+    const receiveCell = document.createElement('td');
+    const receiveButton = document.createElement('button');
+    receiveButton.type = 'button';
+    receiveButton.className = 'receive-unit';
+    receiveButton.textContent = 'Receive 1 unit';
+    receiveButton.setAttribute('aria-label', `Receive 1 unit of ${item.name}`);
+    receiveButton.addEventListener('click', async () => {
+      receiveButton.disabled = true;
+      try {
+        const response = await fetch(`/api/inventory/${encodeURIComponent(item.id)}/receipts`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ quantity: 1 })
+        });
+        if (!response.ok) throw new Error('Receipt request failed');
+        document.querySelector('#announce').textContent = `Received 1 unit of ${item.name}.`;
+        await loadInventory();
+      } catch {
+        document.querySelector('#announce').textContent = `Could not receive 1 unit of ${item.name}.`;
+        receiveButton.disabled = false;
+      }
+    });
+    receiveCell.append(receiveButton);
+    row.append(receiveCell);
     return row;
   }));
 }
 
 async function loadInventory() {
-  tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Loading inventory…</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Loading inventory…</td></tr>';
   try {
     const [visibleResponse, allResponse] = await Promise.all([
       fetch(`/api/inventory?lowStockOnly=${filter.checked}`),
@@ -62,7 +86,7 @@ async function loadInventory() {
     render(visible.items, all.items);
     document.querySelector('#announce').textContent = `${visible.count} inventory items shown.`;
   } catch {
-    tbody.innerHTML = '<tr><td colspan="7" class="empty-state error-state">Could not load inventory. Please refresh to try again.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-state error-state">Could not load inventory. Please refresh to try again.</td></tr>';
     document.querySelector('#announce').textContent = 'Could not load inventory.';
   }
 }
